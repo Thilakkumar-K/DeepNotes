@@ -15,6 +15,14 @@ export const MainLayout = () => {
   const [selectedFileIds, setSelectedFileIds] = useState<string[]>([]);
   const [uploadedFiles, setUploadedFiles] = useState<FileItem[]>([]);
   const [globalSearchSources, setGlobalSearchSources] = useState<Source[]>([]);
+  const [insightsTab, setInsightsTab] = useState("highlights");
+
+  const handleGlobalSearchComplete = (sources: Source[]) => {
+    setGlobalSearchSources(sources);
+    if (sources.length > 0) {
+      setInsightsTab("global-sources");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -35,7 +43,7 @@ export const MainLayout = () => {
         <div className="flex-1 flex flex-col min-w-0">
           <ChatPanel 
             selectedFileIds={selectedFileIds}
-            onGlobalSearchComplete={setGlobalSearchSources}
+            onGlobalSearchComplete={handleGlobalSearchComplete}
           />
         </div>
 
@@ -44,6 +52,8 @@ export const MainLayout = () => {
           <InsightsPanel 
             selectedFileIds={selectedFileIds}
             globalSearchSources={globalSearchSources}
+            activeTab={insightsTab}
+            onTabChange={setInsightsTab}
           />
         </div>
       </div>

@@ -262,8 +262,9 @@ export const SourcesPanel = ({
             {files.map((file) => (
               <div
                 key={file.document_id}
+                onClick={() => handleFileToggle(file.document_id)}
                 className={cn(
-                  "w-full p-3 rounded-lg transition-smooth border hover:bg-accent/50",
+                  "w-full p-3 rounded-lg transition-smooth border hover:bg-accent/50 cursor-pointer",
                   selectedFileIds.includes(file.document_id)
                     ? "bg-primary/10 border-primary/30 shadow-soft"
                     : "bg-card border-border/30"

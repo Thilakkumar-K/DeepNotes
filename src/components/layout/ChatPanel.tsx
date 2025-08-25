@@ -6,15 +6,17 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { askQuestion, globalSearch } from "@/services/api";
 
+interface Citation {
+  text: string;
+  source: string;
+  page?: number;
+}
+
 interface ChatMessage {
-  id: string;
+  id:string;
   type: 'user' | 'ai';
   content: string;
-  citations?: Array<{
-    text: string;
-    source: string;
-    page?: number;
-  }>;
+  citations?: Citation[];
   confidence?: 'high' | 'medium' | 'low';
   timestamp: Date;
 }
@@ -63,7 +65,7 @@ export const ChatPanel = ({ selectedFileIds, onGlobalSearchComplete }: ChatPanel
 
     try {
       let content = "Sorry, I couldn't find an answer.";
-      let citations: any[] = [];
+      let citations: Citation[] = [];
 
       if (selectedFileIds.length > 0) {
         const apiResponse = await askQuestion(selectedFileIds[0], [inputValue]);
@@ -213,7 +215,10 @@ export const ChatPanel = ({ selectedFileIds, onGlobalSearchComplete }: ChatPanel
                   )}
                   
                   <div className="mt-2">
-                    <p className="text-xs text-muted-foreground">
+                    <p className={cn(
+                      "text-xs",
+                      message.type === 'user' ? 'text-primary-foreground' : 'text-muted-foreground'
+                    )}>
                       {message.timestamp.toLocaleTimeString()}
                     </p>
                   </div>

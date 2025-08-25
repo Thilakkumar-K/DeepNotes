@@ -9,6 +9,29 @@ export interface FileItem {
   status: string;
 }
 
+interface AskQuestionResponse {
+  answers: {
+    answer: string;
+  }[];
+}
+
+interface Source {
+  chunk_preview: string;
+  file_name: string;
+}
+
+interface GlobalSearchResponse {
+  answer: string;
+  sources: Source[];
+}
+
+interface SearchDocumentResponse {
+  chunks: {
+    chunk_id: number;
+    text: string;
+  }[];
+}
+
 export const getDocuments = async (): Promise<FileItem[]> => {
   const response = await fetch(`${API_BASE_URL}/api/v1/documents`, {
     headers: {
@@ -22,7 +45,7 @@ export const getDocuments = async (): Promise<FileItem[]> => {
   return data.documents;
 };
 
-export const uploadDocument = async (file: File): Promise<any> => {
+export const uploadDocument = async (file: File): Promise<FileItem> => {
   const formData = new FormData();
   formData.append('file', file);
 
@@ -41,7 +64,7 @@ export const uploadDocument = async (file: File): Promise<any> => {
   return response.json();
 };
 
-export const askQuestion = async (document_id: string, questions: string[]): Promise<any> => {
+export const askQuestion = async (document_id: string, questions: string[]): Promise<AskQuestionResponse> => {
   const response = await fetch(`${API_BASE_URL}/api/v1/hackrx/run`, {
     method: 'POST',
     headers: {
@@ -58,7 +81,7 @@ export const askQuestion = async (document_id: string, questions: string[]): Pro
   return response.json();
 };
 
-export const globalSearch = async (query: string): Promise<any> => {
+export const globalSearch = async (query: string): Promise<GlobalSearchResponse> => {
   const response = await fetch(`${API_BASE_URL}/api/v1/query/global`, {
     method: 'POST',
     headers: {
@@ -75,7 +98,7 @@ export const globalSearch = async (query: string): Promise<any> => {
   return response.json();
 };
 
-export const searchDocument = async (document_id: string, query: string): Promise<any> => {
+export const searchDocument = async (document_id: string, query: string): Promise<SearchDocumentResponse> => {
   const response = await fetch(`${API_BASE_URL}/api/v1/documents/${document_id}/search?query=${query}&top_k=5`, {
     method: 'POST',
     headers: {
